@@ -1,0 +1,21 @@
+@use '../abstracts/abstracts' as *;
+
+// Cuadrículas mobile first: 1 columna en móvil, más hacia arriba
+.grid {
+  display: grid;
+  gap: 24px;
+
+  // Cada tarjeta va dentro de un <li>: lo estiramos para igualar alturas
+  > li { display: flex; }
+
+  @include mq($bp-tablet) {
+    gap: 32px;
+
+    &--2,
+    &--3 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @include mq($bp-tablet-horizontal) {
+    &--3 { grid-template-columns: repeat(3, 1fr); }
+  }
+}

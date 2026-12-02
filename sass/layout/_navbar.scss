@@ -1,0 +1,116 @@
+@use '../abstracts/abstracts' as *;
+
+.navbar {
+  // Botón hamburguesa (solo móvil)
+  &__toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-small;
+    transition: background-color $transition;
+
+    &:hover { background: rgb(255 255 255 / 10%); }
+
+    @include mq($bp-tablet-horizontal) { display: none; }
+  }
+
+  &__bars,
+  &__bars::before,
+  &__bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: $white;
+    transition: transform $transition, background-color $transition;
+  }
+
+  &__bars {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    &::before { top: -7px; }
+    &::after { top: 7px; }
+  }
+
+  &__toggle[aria-expanded="true"] &__bars {
+    background: transparent;
+
+    &::before { transform: translateY(7px) rotate(45deg); }
+    &::after { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  // Menú móvil: desplegable bajo la cabecera
+  &__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px $container-padding-mobile 24px;
+    background: $ink;
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+
+    &.is-open { display: flex; }
+
+    @include mq($bp-tablet-horizontal) {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 12px 16px;
+    border-radius: $radius-pill;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 80%);
+    transition: color $transition, background-color $transition;
+
+    &:hover {
+      color: $white;
+      background: rgb(255 255 255 / 10%);
+    }
+
+    &[aria-current="page"] {
+      color: $primary;
+      font-weight: 600;
+    }
+
+    @include mq($bp-tablet-horizontal) {
+      padding: 8px 14px;
+      font-size: 0.9375rem;
+    }
+
+    // Registro destacado como botón
+    &--cta {
+      margin-top: 8px;
+      background: $primary;
+      color: $ink;
+      font-weight: 700;
+      text-align: center;
+
+      &:hover { background: $accent; color: $ink; }
+      &[aria-current="page"] { color: $ink; box-shadow: 0 0 0 2px $white inset; }
+
+      @include mq($bp-tablet-horizontal) { margin: 0 4px 0 8px; }
+    }
+  }
+}

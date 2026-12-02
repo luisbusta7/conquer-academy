@@ -1,0 +1,61 @@
+@use 'variables' as *;
+
+// Mobile first: los estilos base son para móvil y se amplían hacia arriba
+// Uso: @include mq($bp-tablet) { ... }
+@mixin mq($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+// Titulares
+@mixin heading($size, $line-height) {
+  font-family: $primary-font;
+  font-weight: 700;
+  font-size: $size;
+  line-height: $line-height;
+  letter-spacing: -0.02em;
+}
+
+// Cuerpo de texto
+@mixin body($size, $line-height) {
+  font-family: $font-body;
+  font-weight: 400;
+  font-size: $size;
+  line-height: $line-height;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+@mixin reset-list() {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+// Foco visible accesible
+@mixin focus-ring($color: $primary) {
+  outline: 3px solid $color;
+  outline-offset: 3px;
+}
+
+// Centra el contenido a $max de ancho SIN envolverlo en un div:
+// el elemento ocupa todo el ancho (fondos a sangre) y el padding lateral hace de "container"
+@mixin contained($max: $max-width-container) {
+  padding-inline: max($container-padding-mobile, calc((100% - #{$max}) / 2));
+
+  @include mq($bp-tablet) {
+    padding-inline: max($container-padding-tablet, calc((100% - #{$max}) / 2));
+  }
+}

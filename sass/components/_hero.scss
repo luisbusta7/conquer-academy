@@ -1,0 +1,98 @@
+@use '../abstracts/abstracts' as *;
+
+// Hero de la home
+.hero {
+  position: relative;
+  overflow: hidden;
+  @include contained;
+  padding-block: 56px 72px;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+
+  @include mq($bp-tablet-horizontal) {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 64px;
+  }
+
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgb(245 184 65 / 18%), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgb(31 209 139 / 24%), transparent 70%),
+    $ink;
+  color: rgb(255 255 255 / 78%);
+
+  @include mq($bp-tablet-horizontal) { padding-block: 96px 112px; }
+
+  h1 {
+    margin-bottom: 20px;
+    color: $white;
+    animation: fade-up 0.7s ease both;
+
+    @include mq($bp-desktop) { font-size: 3.5rem; }
+  }
+
+  &__content .lead {
+    max-width: 52ch;
+    margin-bottom: 32px;
+    animation: fade-up 0.7s 0.1s ease both;
+  }
+
+  &__actions {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fade-up 0.7s 0.2s ease both;
+  }
+
+  &__media {
+    position: relative;
+    animation: fade-up 0.8s 0.15s ease both;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 16px -12px -16px 12px;
+      border-radius: $radius-large;
+      background: linear-gradient(135deg, $primary, $accent);
+      opacity: 0.55;
+      filter: blur(2px);
+    }
+
+    img {
+      position: relative;
+      width: 100%;
+      border-radius: $radius-large;
+      border: 1px solid rgb(255 255 255 / 15%);
+      box-shadow: 0 30px 60px rgb(0 0 0 / 45%);
+    }
+  }
+}
+
+// Cabecera de páginas interiores
+.page-hero {
+  @include contained;
+  padding-block: 56px;
+  background:
+    radial-gradient(60% 120% at 90% 0%, rgb(31 209 139 / 20%), transparent 70%),
+    $ink;
+  color: rgb(255 255 255 / 78%);
+
+  @include mq($bp-tablet-horizontal) { padding-block: 80px; }
+
+  h1 {
+    max-width: 22ch;
+    margin-bottom: 20px;
+    color: $white;
+    font-size: 2rem;
+
+    @include mq($bp-tablet) { font-size: 2.75rem; }
+    @include mq($bp-desktop) { font-size: 3.25rem; }
+  }
+
+  .lead { max-width: 60ch; margin-bottom: 0; }
+}
+
+// En fondos oscuros el eyebrow usa el verde brillante
+.hero .eyebrow,
+.page-hero .eyebrow { color: $primary; }

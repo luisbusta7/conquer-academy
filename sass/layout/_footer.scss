@@ -1,0 +1,60 @@
+@use '../abstracts/abstracts' as *;
+
+.footer {
+  padding-block: 56px 32px;
+  background: $ink;
+  color: rgb(255 255 255 / 65%);
+  font-size: 15px;
+
+  @include contained;
+  display: grid;
+  gap: 24px;
+  grid-template-areas:
+    "logo"
+    "tagline"
+    "nav"
+    "legal";
+
+  @include mq($bp-tablet-horizontal) {
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-areas:
+      "logo nav"
+      "tagline nav"
+      "legal legal";
+    column-gap: 80px;
+  }
+
+  .logo { grid-area: logo; justify-self: start; }
+
+  &__tagline {
+    grid-area: tagline;
+    max-width: 38ch;
+    margin: 0;
+  }
+
+  &__nav { grid-area: nav; }
+
+  &__nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 12px 32px;
+    justify-content: start;
+
+    @include mq($bp-tablet-horizontal) { justify-content: end; }
+  }
+
+  &__nav a,
+  &__legal a {
+    transition: color $transition;
+
+    &:hover { color: $primary; }
+  }
+
+  &__legal {
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    grid-area: legal;
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "short_name": "Conquer",
+  "name": "Conquer Academy",
+  "icons": [{ "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" }],
+  "start_url": "./",
+  "background_color": "#0A1411",
+  "theme_color": "#0A1411"
+}

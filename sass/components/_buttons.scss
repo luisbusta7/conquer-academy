@@ -1,0 +1,52 @@
+@use '../abstracts/abstracts' as *;
+
+// <a class="button button--primary">Texto</a>
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 2px solid transparent;
+  border-radius: $radius-pill;
+  font-family: $primary-font;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color $transition, color $transition, border-color $transition, transform $transition;
+
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+
+  &--primary {
+    background-color: $primary;
+    color: $ink;
+
+    &:hover { background-color: $accent; color: $ink; }
+  }
+
+  &--dark {
+    background-color: $ink;
+    color: $white;
+
+    &:hover { background-color: $primary; color: $ink; }
+  }
+
+  // Borde claro: para fondos oscuros
+  &--ghost {
+    border-color: rgb(255 255 255 / 35%);
+    color: $white;
+
+    &:hover { border-color: $white; background-color: rgb(255 255 255 / 10%); }
+  }
+
+  // Borde oscuro: para fondos claros
+  &--ghost-dark {
+    border-color: $line;
+    color: $ink;
+
+    &:hover { border-color: $ink; }
+  }
+}

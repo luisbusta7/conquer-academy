@@ -1,0 +1,20 @@
+@use '../abstracts/abstracts' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: $primary-font;
+  font-size: 30px;
+  font-weight: 700;
+  color: $white;
+
+  &__mark {
+    flex-shrink: 0;
+    transition: transform $transition;
+  }
+
+  &__accent { color: $primary; }
+
+  &:hover &__mark { transform: rotate(-10deg) scale(1.08); }
+}

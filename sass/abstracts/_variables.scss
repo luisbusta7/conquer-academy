@@ -1,0 +1,55 @@
+// BREAKPOINTS (mobile first: se usan con min-width)
+$bp-tablet: 768px;
+$bp-tablet-horizontal: 1024px;
+$bp-desktop: 1200px;
+$bp-desktop-xl: 1440px;
+
+// FONTS
+$primary-font: "Manrope", system-ui, sans-serif;
+$font-body: "Inter", system-ui, sans-serif;
+
+// LAYOUT
+$max-width-container: 1140px;
+$max-width-frame: 1440px;
+$container-padding-mobile: 20px;
+$container-padding-tablet: 40px;
+$header-height: 72px;
+
+// COLORS
+// Paleta: única fuente de verdad. Se vuelca como CSS custom properties en :root
+// (ver themes/_default.scss) y los alias de abajo apuntan a esas propiedades.
+$palette: (
+  "primary": #1FD18B,
+  "primary-dark": #0B7A50,
+  "accent": #F5B841,
+  "ink": #0A1411,
+  "ink-soft": #12211C,
+  "grey": #4A5A54,
+  "light": #F2F7F5,
+  "line": #DCE7E2,
+  "white": #FFFFFF,
+);
+
+$primary: var(--color-primary);
+$primary-dark: var(--color-primary-dark);
+$accent: var(--color-accent);
+$ink: var(--color-ink);
+$ink-soft: var(--color-ink-soft);
+$grey: var(--color-grey);
+$light: var(--color-light);
+$line: var(--color-line);
+$white: var(--color-white);
+
+// BORDER RADIUS
+$radius-small: 10px;
+$radius-medium: 20px;
+$radius-large: 32px;
+$radius-pill: 999px;
+
+// SHADOWS
+$shadow-card: 0 1px 2px rgb(10 20 17 / 6%), 0 8px 24px rgb(10 20 17 / 6%);
+$shadow-hover: 0 4px 8px rgb(10 20 17 / 8%), 0 18px 40px rgb(10 20 17 / 14%);
+
+// TRANSITIONS
+$transition-value: 0.25s ease;
+$transition: var(--transition);

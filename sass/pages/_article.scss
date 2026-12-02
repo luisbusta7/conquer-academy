@@ -1,0 +1,66 @@
+@use '../abstracts/abstracts' as *;
+
+// Noticias, detalle de curso y aviso legal
+.article {
+  @include contained(820px);
+  padding-block: 40px 80px;
+
+  @include mq($bp-tablet-horizontal) { padding-block: 64px 112px; }
+
+  &--wide { @include contained; }
+
+  // Texto corrido (noticias, aviso legal, detalle de curso)
+  p:not(.eyebrow) { max-width: 70ch; }
+  p + p { margin-top: 1.25em; }
+
+  h1 {
+    margin-bottom: 28px;
+    font-size: 2rem;
+
+    @include mq($bp-tablet) { font-size: 2.75rem; }
+  }
+
+  &__media {
+    margin-bottom: 40px;
+
+    img {
+      width: 100%;
+      border-radius: $radius-medium;
+      box-shadow: $shadow-card;
+    }
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-weight: 600;
+  color: $grey;
+  transition: color $transition, transform $transition;
+
+  &:hover { color: $primary-dark; transform: translateX(-4px); }
+}
+
+// Detalle de un curso: <article class="detail"> con enlace, texto e imagen
+.detail {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+
+  @include mq($bp-tablet-horizontal) {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 72px;
+  }
+
+  .back { grid-column: 1 / -1; margin-bottom: 0; }
+
+  &__text p:last-of-type { margin-bottom: 32px; }
+
+  &__media {
+    padding: 24px;
+    border-radius: $radius-large;
+    background: linear-gradient(135deg, $light, #E4F1EC);
+
+    img { width: 100%; }
+  }
+}
